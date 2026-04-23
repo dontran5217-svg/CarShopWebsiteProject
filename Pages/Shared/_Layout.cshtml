@@ -1,0 +1,147 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Penguin Auto Specialists</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <style>
+            body {
+                display: flex;
+                min-height: 100vh;
+                margin: 0;
+                font-family: Arial, sans-serif;
+            }
+
+            /* SIDEBAR */
+            .sidebar {
+                width: 240px;
+                background-color: #111827;
+                color: white;
+                padding: 20px;
+            }
+
+                .sidebar h3 {
+                    margin-bottom: 5px;
+                    font-size: 18px;
+                }
+
+                .sidebar p {
+                    font-size: 12px;
+                    opacity: 0.7;
+                    margin-bottom: 20px;
+                }
+
+                .sidebar a {
+                    display: block;
+                    color: white;
+                    padding: 10px;
+                    text-decoration: none;
+                    border-radius: 6px;
+                    margin-bottom: 6px;
+                    transition: 0.2s;
+                }
+
+                    .sidebar a:hover {
+                        background-color: #374151;
+                    }
+
+            /* MAIN CONTENT */
+            .content {
+                flex: 1;
+                padding: 25px;
+                background-color: #f3f4f6;
+            }
+
+            table {
+                width: 100%;
+                background: white;
+                border-collapse: collapse;
+                margin-top: 15px;
+            }
+
+                table th, table td {
+                    padding: 10px;
+                    border: 1px solid #ddd;
+                }
+
+                table th {
+                    background-color: #e5e7eb;
+                }
+
+            /* CARD STYLE */
+            .card {
+                padding: 20px;
+                background: white;
+                border-radius: 12px;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+                transition: 0.2s;
+            }
+
+                .card:hover {
+                    transform: translateY(-3px);
+                    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+                    cursor: pointer;
+                }
+
+            /* ACCOUNT SECTION */
+            .account-box {
+                margin-top: 25px;
+                padding-top: 15px;
+                border-top: 1px solid #374151;
+            }
+
+                .account-box a {
+                    display: block;
+                    color: #93c5fd;
+                }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h3>🐧 Penguin Auto Specialists</h3>
+        <p>Management Dashboard</p>
+
+        <a asp-page="/Index">Dashboard</a>
+
+        <a asp-page="/Customers/Index">Customers</a>
+        <a asp-page="/Vehicles/Index">Vehicles</a>
+        <a asp-page="/Repairs/Index">Repairs</a>
+        <a asp-page="/Employees/Index">Employees</a>
+        <a asp-page="/Services/Index">Services</a>
+        <a asp-page="/Appointments/Index">Appointments</a>
+        <a asp-page="/Transactions/Index">Transactions</a>
+
+        <!-- ACCOUNT SECTION -->
+        <div class="account-box">
+
+            @if (User.Identity.IsAuthenticated)
+            {
+                <p>Welcome, @User.Identity.Name</p>
+                <a asp-area="Identity" asp-page="/Account/Logout">Logout</a>
+            }
+            else
+            {
+                <a asp-area="Identity" asp-page="/Account/Login">Login</a>
+                <a asp-area="Identity" asp-page="/Account/Register">Register</a>
+            }
+
+        </div>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="content">
+        @RenderBody()
+    </div>
+
+    <!-- ✅ FIX: Required for Razor Pages Scripts sections -->
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

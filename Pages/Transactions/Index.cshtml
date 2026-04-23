@@ -1,0 +1,72 @@
+﻿@page
+@model CarShopWebsiteProject.Pages.Transactions.IndexModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Transaction[0].PaymentMethod)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Transaction[0].TotalAmount)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Transaction[0].PaymentDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Transaction[0].ServiceNumber)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Transaction[0].RoutingNumber)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Transaction[0].CustomerName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Transaction[0].Repair)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Transaction) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.PaymentMethod)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TotalAmount)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.PaymentDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ServiceNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.RoutingNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CustomerName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Repair.RepairId)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.TransactionId">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.TransactionId">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.TransactionId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
